@@ -1,5 +1,4 @@
-﻿using RestWithASPNET10.Model;
-using RestWithASPNET10.Model.Base;
+﻿using RestWithASPNET10.Model.Base;
 
 namespace RestWithASPNET10.Repositories
 {

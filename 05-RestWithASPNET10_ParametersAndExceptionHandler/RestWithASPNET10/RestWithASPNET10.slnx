@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../UnitTestsInASP_NET/RestWithASPNET10.Tests/RestWithASPNET10.Tests.csproj" Id="26e67ddf-2f5a-4a32-9635-bdb4e431455b" />
   <Project Path="RestWithASPNET10.csproj" />
 </Solution>

@@ -1,11 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RestWithASPNET10.Data.DTO.V1;
 using RestWithASPNET10.Model;
 using RestWithASPNET10.Services;
 
-namespace RestWithASPNET10.Controllers
+namespace RestWithASPNET10.Controllers.V1
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/[controller]/v1")]
     public class BookController : ControllerBase
     {
         private readonly IBookService _bookService;
@@ -40,7 +41,7 @@ namespace RestWithASPNET10.Controllers
         }
 
         [HttpPost]
-        public IActionResult Post([FromBody] Book book) 
+        public IActionResult Post([FromBody] BookDTO book) 
         {
             _logger.LogInformation("Creating new Book: {title}", book.Title);
             var createdBook = _bookService.Create(book);
@@ -50,12 +51,15 @@ namespace RestWithASPNET10.Controllers
                 _logger.LogError("Failed to create book with title {title}", book.Title);
                 return NotFound();
             }
-                
+
+            Response.Headers.Add("X-API-Deprecated", "true");
+            Response.Headers.Add("X-API-Deprecation-Date", "2026-12-31");
+
             return Ok(createdBook);
         }
 
         [HttpPut]
-        public IActionResult Put([FromBody] Book book) 
+        public IActionResult Put([FromBody] BookDTO book) 
         {
             _logger.LogInformation("Updating book with ID {id}", book.id);
             var updatedBook = _bookService.Update(book);
