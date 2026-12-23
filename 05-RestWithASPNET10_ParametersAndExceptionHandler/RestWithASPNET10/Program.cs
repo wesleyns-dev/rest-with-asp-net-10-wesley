@@ -10,7 +10,7 @@ builder.AddSerilogLogging();
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddContentNegotiation();
 
 //add service
 builder.Services.AddDatabaseConfiguration(builder.Configuration);
